@@ -287,14 +287,13 @@ function renderVote() {
 
 function renderBoardSummary() {
   const closed = electionClosed();
-  const status = closed ? "Scrutin clos" : "Décompte provisoire";
-  byId("board-status").textContent = status + " · " + state.voters.length + " sur " + state.members.length + " membres ont voté";
+  const totalMembers = state.members.length;
+  byId("board-status").textContent = "Décompte · " + state.voters.length + " sur " + totalMembers + " membres ont voté";
   byId("board-member-heading").textContent = closed ? "Personne élue" : "En tête";
   const rows = Object.entries(roles).map(([role, label]) => {
     const candidates = candidateIds(role);
     const tallies = state.tallies[role] || {};
     const mostVotes = Math.max(0, ...candidates.map(id => tallies[id] || 0));
-    const votersForRole = state.votersByRole[role]?.length || 0;
     const leaders = candidates.filter(id => mostVotes > 0 && tallies[id] === mostVotes);
     const row = node("tr");
     const position = node("th", "", label);
@@ -303,7 +302,7 @@ function renderBoardSummary() {
     if (leaders.length === 1) result = nameOf(leaders[0]);
     if (leaders.length > 1) result = "Égalité entre " + leaders.map(nameOf).join(" et ");
     row.append(position, node("td", leaders.length === 1 ? "board-member" : "", result),
-      node("td", "", mostVotes + " / " + votersForRole));
+      node("td", "", mostVotes + " / " + totalMembers));
     return row;
   });
   byId("board-results").replaceChildren(...rows);
