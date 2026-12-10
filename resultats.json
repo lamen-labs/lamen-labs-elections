@@ -3,6 +3,10 @@
   "phase": "ouvert",
   "members": [
     {
+      "id": "aboubacar-tuo",
+      "name": "Aboubacar Tuo"
+    },
+    {
       "id": "ange-mikael-mousse",
       "name": "Ange Mikaël Mousse"
     },
@@ -41,6 +45,10 @@
     {
       "id": "salomon-kabongo",
       "name": "Salomon Kabongo"
+    },
+    {
+      "id": "semevo-arnaud-ahouandjinou",
+      "name": "Sèmèvo Arnaud R. M. Ahouandjinou"
     },
     {
       "id": "vincent-zossou",
