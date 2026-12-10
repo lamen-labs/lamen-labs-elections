@@ -4,6 +4,11 @@ on:
   issues:
     types: [opened]
   workflow_dispatch:
+    inputs:
+      reprendre_bulletin:
+        description: Numéro du bulletin chiffré à retraiter
+        required: false
+        type: string
 
 concurrency:
   group: scrutin-bureau
@@ -11,6 +16,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: read
 
 jobs:
   compter:
@@ -26,7 +32,7 @@ jobs:
           registry="$RUNNER_TEMP/vote-registry"
           git worktree add --detach "$registry"
           if git ls-remote --exit-code origin refs/heads/registre-scrutin >/dev/null; then
-            git fetch origin refs/heads/registre-scrutin
+            git -C "$registry" fetch origin refs/heads/registre-scrutin
             git -C "$registry" checkout --detach FETCH_HEAD
           else
             [[ "$?" -eq 2 ]] || exit 1
@@ -35,7 +41,17 @@ jobs:
       - name: Enregistrer le bulletin et recalculer les résultats
         env:
           ELECTION_PRIVATE_KEY: ${{ secrets.ELECTION_PRIVATE_KEY }}
-        run: node .github/scripts/election.mjs "$RUNNER_TEMP/vote-registry"
+          RECOVERY_ISSUE: ${{ inputs.reprendre_bulletin }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -n "$RECOVERY_ISSUE" ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$RECOVERY_ISSUE" =~ ^[1-9][0-9]*$ ]] || exit 1
+            export ELECTION_RECOVERY_PATH="$RUNNER_TEMP/ballot-recovery.json"
+            gh api graphql -f owner="${GITHUB_REPOSITORY%/*}" -f repo="${GITHUB_REPOSITORY#*/}" -F number="$RECOVERY_ISSUE" \
+              -f query='query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { issue(number: $number) { number title body createdAt lastEditedAt author { __typename ... on User { databaseId } } } } }' \
+              --jq '.data.repository.issue' > "$ELECTION_RECOVERY_PATH"
+          fi
+          node .github/scripts/election.mjs "$RUNNER_TEMP/vote-registry"
       - name: Publier le registre et le décompte
         run: |
           cd "$RUNNER_TEMP/vote-registry"

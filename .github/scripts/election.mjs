@@ -91,6 +91,17 @@ for (const line of history ? history.split("\n") : []) {
 }
 
 const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
+if (process.env.ELECTION_RECOVERY_PATH) {
+  if (event.issue || process.env.GITHUB_EVENT_NAME !== "workflow_dispatch") reject("Reprise du bulletin non autorisée.");
+  const original = JSON.parse(await readFile(process.env.ELECTION_RECOVERY_PATH, "utf8"));
+  if (original?.title !== "Bulletin chiffré · Lámɛn Labs" || original.lastEditedAt !== null) {
+    reject("Seul un dépôt GitHub non modifié peut être retraité.");
+  }
+  event.issue = {
+    number: original.number, body: original.body, created_at: original.createdAt,
+    user: { type: original.author?.__typename, id: original.author?.databaseId },
+  };
+}
 if (event.issue && !acceptedIssues.has(event.issue.number)) {
   const issue = event.issue;
   const accountId = issue.user?.id;
