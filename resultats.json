@@ -82,7 +82,8 @@
     "mame-diarra-toure",
     "junior-cedric-tonga",
     "salomon-kabongo",
-    "sakayo-toadoum-sari"
+    "sakayo-toadoum-sari",
+    "vincent-zossou"
   ],
   "votersByRole": {
     "president": [
@@ -90,21 +91,24 @@
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ],
     "vice": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ],
     "secretariat": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ],
     "tresorerie": [],
     "science": [
@@ -112,42 +116,45 @@
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ],
     "technique": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ],
     "communication": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
-      "sakayo-toadoum-sari"
+      "sakayo-toadoum-sari",
+      "vincent-zossou"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 5
+      "frejus-laleye": 6
     },
     "vice": {
-      "ange-mikael-mousse": 5
+      "ange-mikael-mousse": 6
     },
     "secretariat": {
-      "vincent-zossou": 5
+      "vincent-zossou": 6
     },
     "tresorerie": {},
     "science": {
-      "bonaventure-dossou": 5
+      "bonaventure-dossou": 6
     },
     "technique": {
-      "salomon-kabongo": 5
+      "salomon-kabongo": 6
     },
     "communication": {
-      "sakayo-toadoum-sari": 5
+      "sakayo-toadoum-sari": 6
     }
   },
   "receipts": {
@@ -155,6 +162,7 @@
     "fee07306-09ce-4187-bc37-af4b160ec437": "mame-diarra-toure",
     "2dde281b-f23d-41a3-91cb-40ce332a8e03": "junior-cedric-tonga",
     "48e62564-0749-4ed5-b1e5-5a013c925d4f": "salomon-kabongo",
-    "85891042-54ed-4088-8bd5-53d1f2a3c369": "sakayo-toadoum-sari"
+    "85891042-54ed-4088-8bd5-53d1f2a3c369": "sakayo-toadoum-sari",
+    "b2a6041b-5a59-452b-82f5-6dd9461441e8": "vincent-zossou"
   }
 }
