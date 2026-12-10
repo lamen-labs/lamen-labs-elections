@@ -79,58 +79,66 @@
   },
   "voters": [
     "bonaventure-dossou",
-    "mame-diarra-toure"
+    "mame-diarra-toure",
+    "junior-cedric-tonga"
   ],
   "votersByRole": {
     "president": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ],
     "vice": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ],
     "secretariat": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ],
     "tresorerie": [],
     "science": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ],
     "technique": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ],
     "communication": [
       "bonaventure-dossou",
-      "mame-diarra-toure"
+      "mame-diarra-toure",
+      "junior-cedric-tonga"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 2
+      "frejus-laleye": 3
     },
     "vice": {
-      "ange-mikael-mousse": 2
+      "ange-mikael-mousse": 3
     },
     "secretariat": {
-      "vincent-zossou": 2
+      "vincent-zossou": 3
     },
     "tresorerie": {},
     "science": {
-      "bonaventure-dossou": 2
+      "bonaventure-dossou": 3
     },
     "technique": {
-      "salomon-kabongo": 2
+      "salomon-kabongo": 3
     },
     "communication": {
-      "sakayo-toadoum-sari": 2
+      "sakayo-toadoum-sari": 3
     }
   },
   "receipts": {
     "96ae9247-7588-466a-bee8-203dcfbab83f": "bonaventure-dossou",
-    "fee07306-09ce-4187-bc37-af4b160ec437": "mame-diarra-toure"
+    "fee07306-09ce-4187-bc37-af4b160ec437": "mame-diarra-toure",
+    "2dde281b-f23d-41a3-91cb-40ce332a8e03": "junior-cedric-tonga"
   }
 }
