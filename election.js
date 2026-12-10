@@ -66,7 +66,7 @@ function nameOf(id) {
 }
 
 function portrait(id, name) {
-  if (Object.hasOwn(profiles, id)) {
+  if (Object.hasOwn(profiles, id) && profiles[id].hasPortrait !== false) {
     const image = node("img", "portrait");
     image.src = "assets/portraits/" + id + ".jpg";
     image.alt = "";
@@ -123,8 +123,8 @@ function showProfile(id, role, isSuggestion = false) {
 
   const content = byId("profile-content");
   content.replaceChildren(heading);
-  const bio = details?.bio || "La fiche de ce membre reste à compléter.";
-  content.append(...bio.split("\n\n").map(paragraph => node("p", "bio", paragraph)));
+  if (details?.bio) content.append(...details.bio.split("\n\n").map(paragraph => node("p", "bio", paragraph)));
+  else if (!details) content.append(node("p", "bio", "La fiche de ce membre reste à compléter."));
   if (details?.topics?.length) {
     const topics = node("ul", "topics");
     topics.append(...details.topics.map(topic => node("li", "", topic)));
@@ -353,7 +353,7 @@ function demoState() {
         }
       }
       saved.voters = [...new Set(Object.values(saved.votersByRole).flat())];
-      return saved;
+      return { ...saved, members };
     }
   } catch { /* L’aperçu reste utilisable sans stockage navigateur. */ }
   return {

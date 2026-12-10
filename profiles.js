@@ -26,6 +26,15 @@ window.election = {
     communication: ["sakayo-toadoum-sari"],
   },
   profiles: {
+    "aboubacar-tuo": {
+      name: "Aboubacar Tuo",
+      affiliation: "CEA List",
+      hasPortrait: false,
+      topics: ["IA générative multimodale", "Modèles vision-langage"],
+      links: [
+        ["Google Scholar", "https://scholar.google.com/citations?user=5fE1oWwAAAAJ"],
+      ],
+    },
     "ange-mikael-mousse": {
       name: "Ange Mikaël Mousse",
       affiliation: "Institut universitaire de technologie, Université de Parakou",
@@ -174,6 +183,15 @@ window.election = {
         ["Publications", "https://scholar.google.com/citations?user=BPDma7YAAAAJ"],
         ["LinkedIn", "https://www.linkedin.com/in/salomon-kabongo"],
         ["Africa AI 100", "https://www.oxfordthinktank.org/publications/africa-ai-100-2026"],
+      ],
+    },
+    "semevo-arnaud-ahouandjinou": {
+      name: "Sèmèvo Arnaud R. M. Ahouandjinou",
+      affiliation: "Université d’Abomey-Calavi · LRSIA",
+      hasPortrait: false,
+      topics: ["Vision par ordinateur", "Apprentissage automatique", "Traitement d’images et de vidéos"],
+      links: [
+        ["Google Scholar", "https://scholar.google.com/citations?user=13DHnfkAAAAJ"],
       ],
     },
     "vincent-zossou": {
