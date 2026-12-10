@@ -133,7 +133,8 @@
       "vincent-zossou",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "bonaventure-dossou"
     ],
     "science": [
       "bonaventure-dossou",
@@ -183,7 +184,7 @@
       "vincent-zossou": 10
     },
     "tresorerie": {
-      "foutse-yuehgoh": 5
+      "foutse-yuehgoh": 6
     },
     "science": {
       "bonaventure-dossou": 9,
@@ -207,6 +208,7 @@
     "af09d727-e210-4e58-ac9f-0f1f541d53e8": "vincent-zossou",
     "beea905c-20e8-4e28-aaac-d2e7023e50c2": "foutse-yuehgoh",
     "285f3aa3-f09c-4412-997e-41b048a3ad6f": "aboubacar-tuo",
-    "dd88fe20-3ac9-47ad-b066-3dcccd188da2": "fadel-thior"
+    "dd88fe20-3ac9-47ad-b066-3dcccd188da2": "fadel-thior",
+    "bcea2901-5023-4cab-950a-6c478f9ea9b7": "bonaventure-dossou"
   }
 }
