@@ -180,7 +180,8 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .board-table tbody tr + tr { border-top: 1px solid var(--line); }
 .board-table tbody th { font-weight: 500; }
 .board-table tr > :first-child { width: 42%; }
-.board-table tr > :last-child { width: 3.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.board-table tr > :last-child { width: clamp(4.25rem, 19vw, 7.1rem); text-align: right; font-variant-numeric: tabular-nums; }
+.board-table tbody td:last-child { white-space: nowrap; }
 .board-member { font-weight: 700; }
 
 .footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0 1.5rem; margin-top: 2.3rem; }
