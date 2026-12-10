@@ -308,6 +308,7 @@ function renderBoardSummary() {
   });
   byId("board-results").replaceChildren(...rows);
   byId("bureau").hidden = false;
+  byId("board-link").hidden = false;
 }
 
 function render() {
