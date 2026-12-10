@@ -1,7 +1,7 @@
 window.election = {
   endpoint: "",
   github: {
-    enabled: false,
+    enabled: true,
     repository: "lamen-labs/lamen-labs-elections",
     electionId: "bureau-2026-12",
     publicKey: "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsyqZbk7wEIBnUrOi1E0gN/5KMOggazQSO1EaUkgl5ho6tQGXfvS83TnRDQrhO5aIu7Ety4XEbBLYbkrDn+WhXRx38hHFNYFvhmbngXFwsGlfi8n5J+kJNN+iMn5dQvHYnLuT1+gQBHZB1WGL6HAw4rCJgDDTMYFsP8n5d3HrtJUgivVzd+cta7FyNgKfTIsd5S9aEjGx0bQ0ycv+KWWvOgkDFWrDeG/TlTzDBN6+OvZmkT157B+jWjLDJOKyvg6Nbe8Rb/u0xZ7G7r0ROLniqWOOPKTorffjo2qq2s4UYa3Ebkr08vKS4u0TxR0b/I42mo/zrzkFEfJHgEABLZoekNBKV9X9VgQG//ILVozfKhhWrLsv0nvYntRWVKo7/olA+R4IZJ3Xe0kDp4leJYPQkk+eYDGhstaZUVnBPK99FeQp4lQNJOdkGwWdkMqm6D9zEJRSNkQxRqcQluA8q8iQ13m29+A7KVS7uAUjF2A8/Up5Gd0hR94yR9uPAOmICR5/AgMBAAE=",
