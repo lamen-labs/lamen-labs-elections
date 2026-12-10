@@ -1,4 +1,4 @@
-import { createPrivateKey, createPublicKey, webcrypto } from "node:crypto";
+import { createHmac, createPrivateKey, createPublicKey, webcrypto } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
@@ -20,27 +20,18 @@ if (!github.publicKey || !registry || !Number.isFinite(deadline)) reject("Config
 const privateKey = createPrivateKey(process.env.ELECTION_PRIVATE_KEY);
 const spki = createPublicKey(privateKey).export({ format: "der", type: "spki" }).toString("base64");
 if (spki !== github.publicKey) reject("La clé privée ne correspond pas au scrutin.");
-const decryptionKey = await subtle.importKey("pkcs8", privateKey.export({ format: "der", type: "pkcs8" }),
+const keyBytes = privateKey.export({ format: "der", type: "pkcs8" });
+const decryptionKey = await subtle.importKey("pkcs8", keyBytes,
   { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
-
-const rosterEntries = Object.entries(JSON.parse(process.env.ELECTION_VOTERS));
-if (!rosterEntries.length) reject("La liste des électeurs est vide.");
-const membersByAccount = new Map();
-const registeredIds = new Set();
-for (const [accountId, id] of rosterEntries) {
-  if (!/^[1-9]\d*$/.test(accountId) || !own(profiles, id) || registeredIds.has(id)) {
-    reject("La liste des électeurs est invalide.");
-  }
-  membersByAccount.set(accountId, id);
-  registeredIds.add(id);
-}
 
 const candidates = structuredClone(initialCandidates);
 for (const role of roleIds) {
-  if (candidates[role].some(id => !registeredIds.has(id))) reject("Un candidat initial manque dans la liste officielle.");
+  if (candidates[role].some(id => !own(profiles, id))) reject("Un candidat initial manque dans la liste des membres.");
 }
-const members = [...registeredIds].map(id => ({ id, name: profiles[id].name }))
+const members = Object.entries(profiles).map(([id, profile]) => ({ id, name: profile.name }))
   .sort((first, second) => first.name.localeCompare(second.name, "fr"));
+const accountByMember = new Map();
+const memberByAccount = new Map();
 const voters = new Set();
 const votersByRole = Object.fromEntries(roleIds.map(role => [role, []]));
 const tallies = Object.fromEntries(roleIds.map(role => [role, Object.create(null)]));
@@ -58,20 +49,25 @@ async function readBallot(body) {
   return ballot;
 }
 
-function countBallot(ballot, member) {
+function countBallot(ballot, account) {
   if (ballot.type === "candidate") {
     const { member: candidate, role } = ballot;
-    if (!own(roles, role) || !registeredIds.has(candidate) || candidates[role].includes(candidate)) return false;
+    if (!own(roles, role) || !own(profiles, candidate) || candidates[role].includes(candidate)) return false;
     candidates[role].push(candidate);
     return true;
   }
-  if (ballot.type !== "ballot" || ballot.member !== member ||
+  const member = ballot.member;
+  if (ballot.type !== "ballot" || !own(profiles, member) ||
       typeof ballot.receipt !== "string" || !/^[0-9a-f-]{36}$/.test(ballot.receipt) || own(receipts, ballot.receipt) ||
       !ballot.choices ||
       typeof ballot.choices !== "object" || Array.isArray(ballot.choices)) return false;
+  if ((memberByAccount.has(account) && memberByAccount.get(account) !== member) ||
+      (accountByMember.has(member) && accountByMember.get(member) !== account)) return false;
   const choices = Object.entries(ballot.choices);
   if (!choices.length || choices.some(([role, candidate]) => !own(roles, role) ||
       !candidates[role].includes(candidate) || votersByRole[role].includes(member))) return false;
+  accountByMember.set(member, account);
+  memberByAccount.set(account, member);
   for (const [role, candidate] of choices) {
     votersByRole[role].push(member);
     tallies[role][candidate] = (tallies[role][candidate] || 0) + 1;
@@ -89,25 +85,27 @@ const history = (await readFile(ledgerPath, "utf8").catch(error => {
 const acceptedIssues = new Set();
 for (const line of history ? history.split("\n") : []) {
   const record = JSON.parse(line);
-  if (acceptedIssues.has(record.issue) || !registeredIds.has(record.member) ||
-      !countBallot(await readBallot(record.body), record.member)) reject("Le registre existant est incohérent.");
+  if (acceptedIssues.has(record.issue) || !/^[0-9a-f]{64}$/.test(record.account) ||
+      !countBallot(await readBallot(record.body), record.account)) reject("Le registre existant est incohérent.");
   acceptedIssues.add(record.issue);
 }
 
 const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
 if (event.issue && !acceptedIssues.has(event.issue.number)) {
   const issue = event.issue;
-  const member = membersByAccount.get(String(issue.user?.id));
+  const accountId = issue.user?.id;
   const received = Date.parse(issue.created_at);
-  if (!member || !Number.isFinite(received) || received >= deadline) reject("Compte non autorisé ou scrutin clos.");
+  if (!github.enabled || issue.user?.type !== "User" || !Number.isSafeInteger(accountId) || accountId < 1 ||
+      !Number.isFinite(received) || received >= deadline) reject("Compte GitHub invalide ou scrutin fermé.");
+  const account = createHmac("sha256", keyBytes).update(github.electionId + ":" + accountId).digest("hex");
   let ballot;
   try {
     ballot = await readBallot(issue.body);
   } catch {
     reject("Bulletin chiffré invalide.");
   }
-  if (!countBallot(ballot, member)) reject("Choix invalide ou vote déjà enregistré pour ce poste.");
-  const record = JSON.stringify({ issue: issue.number, member, date: issue.created_at, body: issue.body.trim() });
+  if (!countBallot(ballot, account)) reject("Choix invalide, nom déjà associé ou vote déjà enregistré pour ce poste.");
+  const record = JSON.stringify({ issue: issue.number, account, date: issue.created_at, body: issue.body.trim() });
   await writeFile(ledgerPath, (history ? history + "\n" : "") + record + "\n");
 }
 

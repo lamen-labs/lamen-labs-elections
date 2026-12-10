@@ -35,7 +35,6 @@ jobs:
       - name: Enregistrer le bulletin et recalculer les résultats
         env:
           ELECTION_PRIVATE_KEY: ${{ secrets.ELECTION_PRIVATE_KEY }}
-          ELECTION_VOTERS: ${{ secrets.ELECTION_VOTERS }}
         run: node .github/scripts/election.mjs "$RUNNER_TEMP/vote-registry"
       - name: Publier le registre et le décompte
         run: |

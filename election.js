@@ -269,7 +269,8 @@ function renderVote() {
   byId("member-selection").hidden = locked;
   byId("member-hint").textContent = voters.includes(voter)
     ? "Les votes déjà enregistrés sous ce nom sont verrouillés."
-    : "Sélectionnez votre propre nom.";
+    : githubVoting ? "Choisissez votre nom. Il sera lié à votre compte GitHub au premier vote accepté."
+      : "Sélectionnez votre propre nom.";
   const confirmation = byId("member-confirmation");
   confirmation.hidden = !locked;
   if (locked) {
