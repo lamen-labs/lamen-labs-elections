@@ -304,8 +304,13 @@ async function request(payload) {
 }
 
 async function readGitHubResults() {
-  const url = "https://raw.githubusercontent.com/" + github.repository + "/refs/heads/registre-scrutin/resultats.json";
-  const response = await fetch(url + "?lecture=" + Date.now(), { cache: "no-store" });
+  const query = new URLSearchParams({ ref: "registre-scrutin", lecture: String(Date.now()) });
+  const contents = "https://api.github.com/repos/" + github.repository + "/contents/resultats.json?" + query;
+  const current = await fetch(contents, {
+    cache: "no-store", headers: { Accept: "application/vnd.github.raw+json" },
+  }).catch(() => null);
+  const raw = "https://raw.githubusercontent.com/" + github.repository + "/refs/heads/registre-scrutin/resultats.json";
+  const response = current?.ok ? current : await fetch(raw, { cache: "no-store" });
   if (!response.ok) throw new Error("Le registre GitHub est temporairement inaccessible.");
   const results = await response.json();
   if (results.electionId !== github.electionId) throw new Error("Le registre GitHub ne correspond pas à ce scrutin.");
