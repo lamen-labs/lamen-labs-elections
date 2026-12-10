@@ -44,6 +44,7 @@ const members = [...registeredIds].map(id => ({ id, name: profiles[id].name }))
 const voters = new Set();
 const votersByRole = Object.fromEntries(roleIds.map(role => [role, []]));
 const tallies = Object.fromEntries(roleIds.map(role => [role, Object.create(null)]));
+const receipts = Object.create(null);
 
 async function readBallot(body) {
   const match = /^LAMEN-VOTE-1 ([A-Za-z\d_-]+)\.([A-Za-z\d_-]+)\.([A-Za-z\d_-]+)$/.exec(body?.trim() || "");
@@ -64,7 +65,9 @@ function countBallot(ballot, member) {
     candidates[role].push(candidate);
     return true;
   }
-  if (ballot.type !== "ballot" || ballot.member !== member || !ballot.choices ||
+  if (ballot.type !== "ballot" || ballot.member !== member ||
+      typeof ballot.receipt !== "string" || !/^[0-9a-f-]{36}$/.test(ballot.receipt) || own(receipts, ballot.receipt) ||
+      !ballot.choices ||
       typeof ballot.choices !== "object" || Array.isArray(ballot.choices)) return false;
   const choices = Object.entries(ballot.choices);
   if (!choices.length || choices.some(([role, candidate]) => !own(roles, role) ||
@@ -74,6 +77,7 @@ function countBallot(ballot, member) {
     tallies[role][candidate] = (tallies[role][candidate] || 0) + 1;
   }
   voters.add(member);
+  receipts[ballot.receipt] = member;
   return true;
 }
 
@@ -108,5 +112,5 @@ if (event.issue && !acceptedIssues.has(event.issue.number)) {
 }
 
 const results = { electionId: github.electionId, phase: "ouvert", members, candidates,
-  voters: [...voters], votersByRole, tallies };
+  voters: [...voters], votersByRole, tallies, receipts };
 await writeFile(path.join(registry, "resultats.json"), JSON.stringify(results, null, 2) + "\n");

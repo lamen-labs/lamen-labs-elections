@@ -319,16 +319,25 @@ async function githubSubmission(payload) {
     { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
   const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const clear = new TextEncoder().encode(JSON.stringify({ ...payload, electionId: github.electionId }));
+  const receipt = payload.type === "ballot" ? crypto.randomUUID() : undefined;
+  const clear = new TextEncoder().encode(JSON.stringify({ ...payload, receipt, electionId: github.electionId }));
   const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, clear);
   const wrappedKey = await crypto.subtle.encrypt("RSA-OAEP", publicKey, await crypto.subtle.exportKey("raw", aesKey));
   const body = "LAMEN-VOTE-1 " + [wrappedKey, iv, encrypted].map(base64url).join(".");
   const params = new URLSearchParams({ title: "Bulletin chiffré · Lámɛn Labs", body });
+  if (receipt && !submittedAs) {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(pendingBallotsKey) || "[]");
+      pending.push({ receipt, member: payload.member });
+      sessionStorage.setItem(pendingBallotsKey, JSON.stringify(pending));
+    } catch { /* GitHub vérifie toujours l’identité si le stockage de l’onglet est indisponible. */ }
+  }
   window.location.assign("https://github.com/" + github.repository + "/issues/new?" + params);
 }
 
 const demoKey = "lamen-labs-elections-demo-v2";
 const voterKey = demo ? demoKey + ":voter:demo" : "lamen-labs-elections-voter:" + (githubVoting ? github.electionId : endpoint);
+const pendingBallotsKey = voterKey + ":pending";
 function demoState() {
   const members = Object.entries(profiles)
     .map(([id, data]) => ({ id, name: data.name }))
@@ -461,7 +470,16 @@ async function refresh() {
     if (!submittedAs) {
       try {
         const votedAs = sessionStorage.getItem(voterKey);
-        if (state.voters.includes(votedAs)) submittedAs = votedAs;
+        if (state.voters.includes(votedAs)) {
+          submittedAs = votedAs;
+        } else if (githubVoting) {
+          const pending = JSON.parse(sessionStorage.getItem(pendingBallotsKey) || "[]");
+          const confirmed = pending.find(({ receipt, member }) => state.receipts?.[receipt] === member);
+          if (confirmed) {
+            rememberVoter(confirmed.member);
+            sessionStorage.removeItem(pendingBallotsKey);
+          }
+        }
       } catch { /* La restauration n’est pas nécessaire au vote. */ }
     }
     byId("demo-bar").hidden = !demo;

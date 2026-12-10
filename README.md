@@ -6,7 +6,7 @@ La date `closesAt` dans [profiles.js](profiles.js) détermine le compte à rebou
 
 ## Scrutin avec des comptes GitHub
 
-Le membre vérifie son bulletin sur le site, puis le confirme sur GitHub avec son propre compte. Le texte déposé sur GitHub est chiffré. L’automatisation contrôle le compte, la date de dépôt et les postes pour lesquels le membre a déjà voté. Une fois le traitement terminé, **Actualiser** charge le nouveau décompte sur la page. Les choix restent chiffrés dans le journal, même si le scrutin publie les totaux et les noms des votants par poste.
+Le membre vérifie son bulletin sur le site, puis le confirme sur GitHub avec son propre compte. Le texte déposé sur GitHub est chiffré. L’automatisation contrôle le compte, la date de dépôt et les postes pour lesquels le membre a déjà voté. Une fois le traitement terminé, **Actualiser** charge le nouveau décompte et verrouille le nom confirmé dans cet onglet. Les choix restent chiffrés dans le journal, même si le scrutin publie les totaux et les noms des votants par poste.
 
 L’ouverture du scrutin nécessite une liste officielle des membres, avec leurs comptes GitHub. Le secret `ELECTION_VOTERS` associe l’identifiant numérique de chaque compte à sa fiche dans [profiles.js](profiles.js). Le secret `ELECTION_PRIVATE_KEY` contient la clé RSA privée au format PEM. Sa clé publique SPKI encodée en base64 va dans `github.publicKey`. L’automatisation publie le journal chiffré et les résultats dans la branche `registre-scrutin`. La date du dépôt sur GitHub fait foi pour la clôture.
 
