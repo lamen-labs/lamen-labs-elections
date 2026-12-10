@@ -1,0 +1,92 @@
+{
+  "electionId": "bureau-2026-12",
+  "phase": "ouvert",
+  "members": [
+    {
+      "id": "ange-mikael-mousse",
+      "name": "Ange Mikaël Mousse"
+    },
+    {
+      "id": "bonaventure-dossou",
+      "name": "Bonaventure F. P. Dossou"
+    },
+    {
+      "id": "fadel-thior",
+      "name": "Fadel Thior"
+    },
+    {
+      "id": "foutse-yuehgoh",
+      "name": "Foutse Yuehgoh"
+    },
+    {
+      "id": "frejus-laleye",
+      "name": "Fréjus Laleye"
+    },
+    {
+      "id": "junior-cedric-tonga",
+      "name": "Junior Cedric Tonga"
+    },
+    {
+      "id": "lyse-naomi-wamba-momo",
+      "name": "Lyse Naomi Wamba Momo"
+    },
+    {
+      "id": "mame-diarra-toure",
+      "name": "Mame Diarra Toure"
+    },
+    {
+      "id": "sakayo-toadoum-sari",
+      "name": "Sakayo Toadoum Sari"
+    },
+    {
+      "id": "salomon-kabongo",
+      "name": "Salomon Kabongo"
+    },
+    {
+      "id": "vincent-zossou",
+      "name": "Vincent Zossou"
+    }
+  ],
+  "candidates": {
+    "president": [
+      "frejus-laleye"
+    ],
+    "vice": [
+      "ange-mikael-mousse"
+    ],
+    "secretariat": [
+      "vincent-zossou"
+    ],
+    "tresorerie": [],
+    "science": [
+      "bonaventure-dossou",
+      "foutse-yuehgoh"
+    ],
+    "technique": [
+      "salomon-kabongo"
+    ],
+    "communication": [
+      "sakayo-toadoum-sari"
+    ]
+  },
+  "voters": [],
+  "votersByRole": {
+    "president": [],
+    "vice": [],
+    "secretariat": [],
+    "tresorerie": [],
+    "science": [],
+    "technique": [],
+    "communication": []
+  },
+  "tallies": {
+    "president": {},
+    "vice": {},
+    "secretariat": {},
+    "tresorerie": {},
+    "science": {},
+    "technique": {},
+    "communication": {}
+  },
+  "receipts": {}
+}
