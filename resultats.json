@@ -91,7 +91,8 @@
     "frejus-laleye",
     "foutse-yuehgoh",
     "aboubacar-tuo",
-    "fadel-thior"
+    "fadel-thior",
+    "lyse-naomi-wamba-momo"
   ],
   "votersByRole": {
     "president": [
@@ -104,7 +105,8 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ],
     "vice": [
       "bonaventure-dossou",
@@ -116,7 +118,8 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ],
     "secretariat": [
       "bonaventure-dossou",
@@ -128,7 +131,8 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ],
     "tresorerie": [
       "frejus-laleye",
@@ -137,7 +141,8 @@
       "aboubacar-tuo",
       "fadel-thior",
       "bonaventure-dossou",
-      "junior-cedric-tonga"
+      "junior-cedric-tonga",
+      "lyse-naomi-wamba-momo"
     ],
     "science": [
       "bonaventure-dossou",
@@ -149,7 +154,8 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ],
     "technique": [
       "bonaventure-dossou",
@@ -161,7 +167,8 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ],
     "communication": [
       "bonaventure-dossou",
@@ -173,31 +180,34 @@
       "frejus-laleye",
       "foutse-yuehgoh",
       "aboubacar-tuo",
-      "fadel-thior"
+      "fadel-thior",
+      "lyse-naomi-wamba-momo"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 10
+      "frejus-laleye": 11
     },
     "vice": {
-      "ange-mikael-mousse": 10
+      "ange-mikael-mousse": 11
     },
     "secretariat": {
-      "vincent-zossou": 10
+      "vincent-zossou": 11
     },
     "tresorerie": {
-      "foutse-yuehgoh": 7
+      "foutse-yuehgoh": 7,
+      "sakayo-toadoum-sari": 1
     },
     "science": {
-      "bonaventure-dossou": 9,
+      "bonaventure-dossou": 10,
       "foutse-yuehgoh": 1
     },
     "technique": {
-      "salomon-kabongo": 10
+      "salomon-kabongo": 11
     },
     "communication": {
-      "sakayo-toadoum-sari": 10
+      "sakayo-toadoum-sari": 10,
+      "lyse-naomi-wamba-momo": 1
     }
   },
   "receipts": {
@@ -213,6 +223,7 @@
     "285f3aa3-f09c-4412-997e-41b048a3ad6f": "aboubacar-tuo",
     "dd88fe20-3ac9-47ad-b066-3dcccd188da2": "fadel-thior",
     "bcea2901-5023-4cab-950a-6c478f9ea9b7": "bonaventure-dossou",
-    "ed721f7e-58aa-48aa-aa86-fcae45eafa1d": "junior-cedric-tonga"
+    "ed721f7e-58aa-48aa-aa86-fcae45eafa1d": "junior-cedric-tonga",
+    "42ba150f-3e59-40e0-b598-c3f8b4b94b08": "lyse-naomi-wamba-momo"
   }
 }
