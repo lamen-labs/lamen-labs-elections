@@ -88,7 +88,8 @@
     "vincent-zossou",
     "frejus-laleye",
     "foutse-yuehgoh",
-    "aboubacar-tuo"
+    "aboubacar-tuo",
+    "fadel-thior"
   ],
   "votersByRole": {
     "president": [
@@ -100,7 +101,8 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "vice": [
       "bonaventure-dossou",
@@ -111,7 +113,8 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "secretariat": [
       "bonaventure-dossou",
@@ -122,13 +125,15 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "tresorerie": [
       "frejus-laleye",
       "vincent-zossou",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "science": [
       "bonaventure-dossou",
@@ -139,7 +144,8 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "technique": [
       "bonaventure-dossou",
@@ -150,7 +156,8 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ],
     "communication": [
       "bonaventure-dossou",
@@ -161,31 +168,32 @@
       "vincent-zossou",
       "frejus-laleye",
       "foutse-yuehgoh",
-      "aboubacar-tuo"
+      "aboubacar-tuo",
+      "fadel-thior"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 9
+      "frejus-laleye": 10
     },
     "vice": {
-      "ange-mikael-mousse": 9
+      "ange-mikael-mousse": 10
     },
     "secretariat": {
-      "vincent-zossou": 9
+      "vincent-zossou": 10
     },
     "tresorerie": {
-      "foutse-yuehgoh": 4
+      "foutse-yuehgoh": 5
     },
     "science": {
-      "bonaventure-dossou": 8,
+      "bonaventure-dossou": 9,
       "foutse-yuehgoh": 1
     },
     "technique": {
-      "salomon-kabongo": 9
+      "salomon-kabongo": 10
     },
     "communication": {
-      "sakayo-toadoum-sari": 9
+      "sakayo-toadoum-sari": 10
     }
   },
   "receipts": {
@@ -198,6 +206,7 @@
     "23c60f53-4555-4c92-8fb8-f7c745ba72ec": "frejus-laleye",
     "af09d727-e210-4e58-ac9f-0f1f541d53e8": "vincent-zossou",
     "beea905c-20e8-4e28-aaac-d2e7023e50c2": "foutse-yuehgoh",
-    "285f3aa3-f09c-4412-997e-41b048a3ad6f": "aboubacar-tuo"
+    "285f3aa3-f09c-4412-997e-41b048a3ad6f": "aboubacar-tuo",
+    "dd88fe20-3ac9-47ad-b066-3dcccd188da2": "fadel-thior"
   }
 }
