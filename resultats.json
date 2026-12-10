@@ -85,7 +85,8 @@
     "junior-cedric-tonga",
     "salomon-kabongo",
     "sakayo-toadoum-sari",
-    "vincent-zossou"
+    "vincent-zossou",
+    "frejus-laleye"
   ],
   "votersByRole": {
     "president": [
@@ -94,7 +95,8 @@
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ],
     "vice": [
       "bonaventure-dossou",
@@ -102,7 +104,8 @@
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ],
     "secretariat": [
       "bonaventure-dossou",
@@ -110,16 +113,20 @@
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ],
-    "tresorerie": [],
+    "tresorerie": [
+      "frejus-laleye"
+    ],
     "science": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ],
     "technique": [
       "bonaventure-dossou",
@@ -127,7 +134,8 @@
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ],
     "communication": [
       "bonaventure-dossou",
@@ -135,28 +143,31 @@
       "junior-cedric-tonga",
       "salomon-kabongo",
       "sakayo-toadoum-sari",
-      "vincent-zossou"
+      "vincent-zossou",
+      "frejus-laleye"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 6
+      "frejus-laleye": 7
     },
     "vice": {
-      "ange-mikael-mousse": 6
+      "ange-mikael-mousse": 7
     },
     "secretariat": {
-      "vincent-zossou": 6
+      "vincent-zossou": 7
     },
-    "tresorerie": {},
+    "tresorerie": {
+      "foutse-yuehgoh": 1
+    },
     "science": {
-      "bonaventure-dossou": 6
+      "bonaventure-dossou": 7
     },
     "technique": {
-      "salomon-kabongo": 6
+      "salomon-kabongo": 7
     },
     "communication": {
-      "sakayo-toadoum-sari": 6
+      "sakayo-toadoum-sari": 7
     }
   },
   "receipts": {
@@ -165,6 +176,7 @@
     "2dde281b-f23d-41a3-91cb-40ce332a8e03": "junior-cedric-tonga",
     "48e62564-0749-4ed5-b1e5-5a013c925d4f": "salomon-kabongo",
     "85891042-54ed-4088-8bd5-53d1f2a3c369": "sakayo-toadoum-sari",
-    "b2a6041b-5a59-452b-82f5-6dd9461441e8": "vincent-zossou"
+    "b2a6041b-5a59-452b-82f5-6dd9461441e8": "vincent-zossou",
+    "23c60f53-4555-4c92-8fb8-f7c745ba72ec": "frejus-laleye"
   }
 }
