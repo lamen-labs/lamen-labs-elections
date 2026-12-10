@@ -78,51 +78,59 @@
     ]
   },
   "voters": [
-    "bonaventure-dossou"
+    "bonaventure-dossou",
+    "mame-diarra-toure"
   ],
   "votersByRole": {
     "president": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ],
     "vice": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ],
     "secretariat": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ],
     "tresorerie": [],
     "science": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ],
     "technique": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ],
     "communication": [
-      "bonaventure-dossou"
+      "bonaventure-dossou",
+      "mame-diarra-toure"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 1
+      "frejus-laleye": 2
     },
     "vice": {
-      "ange-mikael-mousse": 1
+      "ange-mikael-mousse": 2
     },
     "secretariat": {
-      "vincent-zossou": 1
+      "vincent-zossou": 2
     },
     "tresorerie": {},
     "science": {
-      "bonaventure-dossou": 1
+      "bonaventure-dossou": 2
     },
     "technique": {
-      "salomon-kabongo": 1
+      "salomon-kabongo": 2
     },
     "communication": {
-      "sakayo-toadoum-sari": 1
+      "sakayo-toadoum-sari": 2
     }
   },
   "receipts": {
-    "96ae9247-7588-466a-bee8-203dcfbab83f": "bonaventure-dossou"
+    "96ae9247-7588-466a-bee8-203dcfbab83f": "bonaventure-dossou",
+    "fee07306-09ce-4187-bc37-af4b160ec437": "mame-diarra-toure"
   }
 }
