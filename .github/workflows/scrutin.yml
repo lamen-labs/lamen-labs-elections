@@ -1,0 +1,49 @@
+name: Décompte du scrutin
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+concurrency:
+  group: scrutin-bureau
+  queue: max
+
+permissions:
+  contents: write
+
+jobs:
+  compter:
+    if: vars.ELECTION_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.issue.title == 'Bulletin chiffré · Lámɛn Labs')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Charger le registre
+        run: |
+          registry="$RUNNER_TEMP/vote-registry"
+          git worktree add --detach "$registry"
+          if git ls-remote --exit-code origin refs/heads/registre-scrutin >/dev/null; then
+            git fetch origin refs/heads/registre-scrutin
+            git -C "$registry" checkout --detach FETCH_HEAD
+          else
+            [[ "$?" -eq 2 ]] || exit 1
+            git -C "$registry" switch --orphan registre-scrutin
+          fi
+      - name: Enregistrer le bulletin et recalculer les résultats
+        env:
+          ELECTION_PRIVATE_KEY: ${{ secrets.ELECTION_PRIVATE_KEY }}
+          ELECTION_VOTERS: ${{ secrets.ELECTION_VOTERS }}
+        run: node .github/scripts/election.mjs "$RUNNER_TEMP/vote-registry"
+      - name: Publier le registre et le décompte
+        run: |
+          cd "$RUNNER_TEMP/vote-registry"
+          git add -- resultats.json
+          if [[ -f bulletins.jsonl ]]; then git add -- bulletins.jsonl; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Mettre à jour le registre du scrutin'
+          git push origin HEAD:refs/heads/registre-scrutin

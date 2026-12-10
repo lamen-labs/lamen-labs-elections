@@ -1,8 +1,9 @@
 "use strict";
 
-const { endpoint, closesAt, roles, profiles, initialCandidates } = window.election;
+const { endpoint, github, closesAt, roles, profiles, initialCandidates } = window.election;
 const byId = id => document.getElementById(id);
-const demo = !endpoint;
+const githubVoting = github?.enabled === true;
+const demo = !githubVoting && !endpoint;
 const closingTime = Date.parse(closesAt);
 const memberSelect = byId("member");
 const positions = byId("positions");
@@ -142,7 +143,9 @@ function showProfile(id, role, isSuggestion = false) {
     }
     content.append(links);
   }
-  if (isSuggestion) content.append(node("p", "affiliation", "La candidature apparaîtra dans le bulletin après confirmation."));
+  if (isSuggestion) content.append(node("p", "affiliation", githubVoting
+    ? "Confirmez la suggestion sur GitHub avec votre compte de membre, puis actualisez cette page."
+    : "La candidature apparaîtra dans le bulletin après confirmation."));
   const message = node("p", "status");
   message.id = "profile-message";
   message.setAttribute("role", "status");
@@ -299,8 +302,33 @@ async function request(payload) {
   return reply.state;
 }
 
+async function readGitHubResults() {
+  const url = "https://raw.githubusercontent.com/" + github.repository + "/refs/heads/registre-scrutin/resultats.json";
+  const response = await fetch(url + "?lecture=" + Date.now(), { cache: "no-store" });
+  if (!response.ok) throw new Error("Le registre GitHub est temporairement inaccessible.");
+  const results = await response.json();
+  if (results.electionId !== github.electionId) throw new Error("Le registre GitHub ne correspond pas à ce scrutin.");
+  return results;
+}
+
+async function githubSubmission(payload) {
+  const bytes = base64 => Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+  const base64url = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)))
+    .replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  const publicKey = await crypto.subtle.importKey("spki", bytes(github.publicKey),
+    { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+  const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const clear = new TextEncoder().encode(JSON.stringify({ ...payload, electionId: github.electionId }));
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, clear);
+  const wrappedKey = await crypto.subtle.encrypt("RSA-OAEP", publicKey, await crypto.subtle.exportKey("raw", aesKey));
+  const body = "LAMEN-VOTE-1 " + [wrappedKey, iv, encrypted].map(base64url).join(".");
+  const params = new URLSearchParams({ title: "Bulletin chiffré · Lámɛn Labs", body });
+  window.location.assign("https://github.com/" + github.repository + "/issues/new?" + params);
+}
+
 const demoKey = "lamen-labs-elections-demo-v2";
-const voterKey = demo ? demoKey + ":voter:demo" : "lamen-labs-elections-demo-v1:voter:" + endpoint;
+const voterKey = demo ? demoKey + ":voter:demo" : "lamen-labs-elections-voter:" + (githubVoting ? github.electionId : endpoint);
 function demoState() {
   const members = Object.entries(profiles)
     .map(([id, data]) => ({ id, name: data.name }))
@@ -361,6 +389,10 @@ function rememberVoter(member) {
 async function submit(payload, button, dialog, messageId, confirmation) {
   button.disabled = true;
   try {
+    if (githubVoting) {
+      await githubSubmission(payload);
+      return;
+    }
     state = demo ? recordDemo(payload) : await request(payload);
     if (payload.type === "ballot") rememberVoter(payload.member);
     dialog.close();
@@ -425,7 +457,7 @@ memberSelect.addEventListener("change", () => {
 
 async function refresh() {
   try {
-    state = demo ? demoState() : await request();
+    state = githubVoting ? await readGitHubResults() : demo ? demoState() : await request();
     if (!submittedAs) {
       try {
         const votedAs = sessionStorage.getItem(voterKey);
@@ -442,5 +474,13 @@ async function refresh() {
 }
 
 byId("refresh").addEventListener("click", refresh);
+if (githubVoting) {
+  byId("submit-ballot").textContent = "Continuer sur GitHub";
+  byId("nominate").textContent = "Continuer sur GitHub";
+  byId("ballot-note").textContent = "Confirmez le bulletin chiffré sur GitHub avec votre compte de membre, puis actualisez cette page.";
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) refresh();
+  });
+}
 startCountdown();
 refresh();

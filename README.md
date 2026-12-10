@@ -4,7 +4,15 @@ Ouvrir `index.html` directement dans un navigateur. La section **Postes et candi
 
 La date `closesAt` dans [profiles.js](profiles.js) détermine le compte à rebours et l’heure de clôture affichée à Paris. La page ferme ses formulaires selon l’horloge de l’appareil.
 
-## Brancher le registre partagé
+## Scrutin avec des comptes GitHub
+
+Le membre vérifie son bulletin sur le site, puis le confirme sur GitHub avec son propre compte. Le texte déposé sur GitHub est chiffré. L’automatisation contrôle le compte, la date de dépôt et les postes pour lesquels le membre a déjà voté. Une fois le traitement terminé, **Actualiser** charge le nouveau décompte sur la page. Les choix restent chiffrés dans le journal, même si le scrutin publie les totaux et les noms des votants par poste.
+
+L’ouverture du scrutin nécessite une liste officielle des membres, avec leurs comptes GitHub. Le secret `ELECTION_VOTERS` associe l’identifiant numérique de chaque compte à sa fiche dans [profiles.js](profiles.js). Le secret `ELECTION_PRIVATE_KEY` contient la clé RSA privée au format PEM. Sa clé publique SPKI encodée en base64 va dans `github.publicKey`. L’automatisation publie le journal chiffré et les résultats dans la branche `registre-scrutin`. La date du dépôt sur GitHub fait foi pour la clôture.
+
+Activer `ELECTION_ENABLED` dans les variables Actions et lancer **Décompte du scrutin** une première fois pour vérifier le registre. Une fois le registre disponible, `github.enabled` ouvre le mode GitHub sur le site.
+
+## Ancien registre Google facultatif
 
 1. Créer un Google Sheet privé et ouvrir **Extensions → Apps Script**. Y coller le contenu de [Code.gs](apps-script/Code.gs), puis exécuter `setupElection` depuis l’éditeur pour créer les onglets.
 2. Dans **Membres**, ajouter uniquement les membres autorisés. Utiliser un identifiant stable par personne, par exemple `frejus-laleye`. Pour afficher une fiche existante, reprendre la clé correspondante dans [profiles.js](profiles.js). Les autres fiches peuvent y être ajoutées avec leur portrait dans `assets/portraits/`. Le nom affiché vient du registre officiel.
