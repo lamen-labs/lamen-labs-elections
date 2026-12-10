@@ -81,72 +81,80 @@
     "bonaventure-dossou",
     "mame-diarra-toure",
     "junior-cedric-tonga",
-    "salomon-kabongo"
+    "salomon-kabongo",
+    "sakayo-toadoum-sari"
   ],
   "votersByRole": {
     "president": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ],
     "vice": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ],
     "secretariat": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ],
     "tresorerie": [],
     "science": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ],
     "technique": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ],
     "communication": [
       "bonaventure-dossou",
       "mame-diarra-toure",
       "junior-cedric-tonga",
-      "salomon-kabongo"
+      "salomon-kabongo",
+      "sakayo-toadoum-sari"
     ]
   },
   "tallies": {
     "president": {
-      "frejus-laleye": 4
+      "frejus-laleye": 5
     },
     "vice": {
-      "ange-mikael-mousse": 4
+      "ange-mikael-mousse": 5
     },
     "secretariat": {
-      "vincent-zossou": 4
+      "vincent-zossou": 5
     },
     "tresorerie": {},
     "science": {
-      "bonaventure-dossou": 4
+      "bonaventure-dossou": 5
     },
     "technique": {
-      "salomon-kabongo": 4
+      "salomon-kabongo": 5
     },
     "communication": {
-      "sakayo-toadoum-sari": 4
+      "sakayo-toadoum-sari": 5
     }
   },
   "receipts": {
     "96ae9247-7588-466a-bee8-203dcfbab83f": "bonaventure-dossou",
     "fee07306-09ce-4187-bc37-af4b160ec437": "mame-diarra-toure",
     "2dde281b-f23d-41a3-91cb-40ce332a8e03": "junior-cedric-tonga",
-    "48e62564-0749-4ed5-b1e5-5a013c925d4f": "salomon-kabongo"
+    "48e62564-0749-4ed5-b1e5-5a013c925d4f": "salomon-kabongo",
+    "85891042-54ed-4088-8bd5-53d1f2a3c369": "sakayo-toadoum-sari"
   }
 }
