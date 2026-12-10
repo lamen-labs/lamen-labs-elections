@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf5">
+  <meta name="robots" content="noindex">
+  <title>Élection du bureau · Lámɛn Labs</title>
+  <link rel="icon" href="assets/embleme-lamen.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
+  <script src="profiles.js" defer></script>
+  <script src="election.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="assets/embleme-lamen.png" width="44" height="44" alt="">
+        <span>Lámɛn Labs</span>
+      </a>
+      <p>Élection du bureau</p>
+    </div>
+  </header>
+  <main id="contenu" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Élection du bureau</h1>
+        <p class="intro-description">Consultez les fiches électorales, suggérez un candidat ou votez pour les postes du bureau.</p>
+        <div class="vote-deadline" id="vote-deadline" hidden>
+          <p>Clôture du vote le <time id="closing-date"></time></p>
+          <p id="vote-countdown" role="timer" aria-label="Temps restant pour voter"></p>
+        </div>
+      </div>
+      <a class="button primary" href="#vote">Aller au vote</a>
+    </section>
+
+    <section class="demo-bar" id="demo-bar" hidden aria-label="Mode aperçu">
+      <p><strong>Mode test.</strong> Les candidatures et les votes restent dans cet onglet.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section aria-labelledby="positions-title">
+      <div class="section-top">
+        <h2 id="positions-title">Postes et candidats</h2>
+        <button id="refresh" type="button" class="text-button" hidden>Actualiser</button>
+      </div>
+      <div id="positions" class="positions"></div>
+    </section>
+
+    <section id="vote" class="vote-section" aria-labelledby="vote-title">
+      <div class="vote-heading">
+        <div>
+          <h2 id="vote-title">Vote</h2>
+          <p id="turnout" class="count"></p>
+        </div>
+        <div id="identity" class="identity" hidden>
+          <div id="member-selection">
+            <label for="member">Voter en tant que</label>
+            <select id="member" aria-describedby="member-hint">
+              <option value="">Choisir votre nom</option>
+            </select>
+            <p id="member-hint">Sélectionnez votre propre nom.</p>
+          </div>
+          <p id="member-confirmation" role="status" hidden></p>
+        </div>
+      </div>
+      <p id="vote-status" class="status" role="status" aria-live="polite"></p>
+      <form id="ballot">
+        <div id="vote-positions" class="vote-positions"></div>
+        <div id="ballot-actions" class="ballot-actions" hidden>
+          <p>Votre nom figurera parmi les votants. Les choix individuels restent dans le registre.</p>
+          <button type="submit" class="button primary">Vérifier mon bulletin</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap footer">Lámɛn Labs</footer>
+
+  <dialog id="profile" aria-labelledby="profile-title">
+    <form method="dialog" class="dialog-toolbar">
+      <button id="back-to-members" class="text-button" type="button" hidden>Retour aux membres</button>
+      <button id="close-profile" class="text-button" autofocus>Fermer</button>
+    </form>
+    <div id="profile-content"></div>
+    <button id="nominate" class="button primary" type="button" hidden>Ajouter la candidature</button>
+  </dialog>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <form method="dialog" class="dialog-toolbar">
+      <button class="text-button" autofocus>Revenir au bulletin</button>
+    </form>
+    <h2 id="review-title">Vérifier mon bulletin</h2>
+    <p id="review-voter"></p>
+    <dl id="review-choices"></dl>
+    <p id="review-message" class="status" role="status"></p>
+    <button id="submit-ballot" class="button primary" type="button">Enregistrer mon vote</button>
+  </dialog>
+</body>
+</html>
