@@ -69,24 +69,52 @@
       "sakayo-toadoum-sari"
     ]
   },
-  "voters": [],
+  "voters": [
+    "bonaventure-dossou"
+  ],
   "votersByRole": {
-    "president": [],
-    "vice": [],
-    "secretariat": [],
+    "president": [
+      "bonaventure-dossou"
+    ],
+    "vice": [
+      "bonaventure-dossou"
+    ],
+    "secretariat": [
+      "bonaventure-dossou"
+    ],
     "tresorerie": [],
-    "science": [],
-    "technique": [],
-    "communication": []
+    "science": [
+      "bonaventure-dossou"
+    ],
+    "technique": [
+      "bonaventure-dossou"
+    ],
+    "communication": [
+      "bonaventure-dossou"
+    ]
   },
   "tallies": {
-    "president": {},
-    "vice": {},
-    "secretariat": {},
+    "president": {
+      "frejus-laleye": 1
+    },
+    "vice": {
+      "ange-mikael-mousse": 1
+    },
+    "secretariat": {
+      "vincent-zossou": 1
+    },
     "tresorerie": {},
-    "science": {},
-    "technique": {},
-    "communication": {}
+    "science": {
+      "bonaventure-dossou": 1
+    },
+    "technique": {
+      "salomon-kabongo": 1
+    },
+    "communication": {
+      "sakayo-toadoum-sari": 1
+    }
   },
-  "receipts": {}
+  "receipts": {
+    "96ae9247-7588-466a-bee8-203dcfbab83f": "bonaventure-dossou"
+  }
 }
