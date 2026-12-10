@@ -159,6 +159,30 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .tally dd { font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
 .voter-list { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; padding: 0; list-style: none; }
 .voter-list li { padding: .22rem .56rem; background: var(--tint); border-radius: 1rem; font-size: .88rem; }
+
+.board-summary {
+  width: min(100%, 53rem);
+  margin: 2.5rem auto 0;
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: .24rem solid var(--brand);
+  border-radius: .95rem;
+  scroll-margin-top: 1rem;
+}
+.board-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .9rem; }
+.board-heading img { width: clamp(2.25rem, 8vw, 3.25rem); height: auto; flex: none; }
+.board-heading h2 { font-size: clamp(1.8rem, 5vw, 2.7rem); }
+.board-heading p { margin-top: .2rem; color: var(--muted); font-size: .86rem; }
+.board-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: clamp(.8rem, 2.8vw, .96rem); line-height: 1.3; }
+.board-table :is(th, td) { padding: .6rem clamp(.35rem, 2vw, .75rem); text-align: left; overflow-wrap: break-word; }
+.board-table thead th { background: var(--tint); color: var(--brand); }
+.board-table tbody tr + tr { border-top: 1px solid var(--line); }
+.board-table tbody th { font-weight: 500; }
+.board-table tr > :first-child { width: 42%; }
+.board-table tr > :last-child { width: 3.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.board-member { font-weight: 700; }
+
 .footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0 1.5rem; margin-top: 2.3rem; }
 
 dialog { width: min(calc(100% - 1.5rem), 39rem); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); padding: clamp(1rem, 4vw, 1.7rem); }

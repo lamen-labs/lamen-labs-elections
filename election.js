@@ -285,10 +285,34 @@ function renderVote() {
   byId("ballot-actions").hidden = !votePositions.querySelector("input[type=radio]");
 }
 
+function renderBoardSummary() {
+  const closed = electionClosed();
+  const status = closed ? "Scrutin clos" : "Décompte provisoire";
+  byId("board-status").textContent = status + " · " + state.voters.length + " sur " + state.members.length + " membres ont voté";
+  byId("board-member-heading").textContent = closed ? "Personne élue" : "En tête";
+  const rows = Object.entries(roles).map(([role, label]) => {
+    const candidates = candidateIds(role);
+    const tallies = state.tallies[role] || {};
+    const mostVotes = Math.max(0, ...candidates.map(id => tallies[id] || 0));
+    const leaders = candidates.filter(id => mostVotes > 0 && tallies[id] === mostVotes);
+    const row = node("tr");
+    const position = node("th", "", label);
+    position.scope = "row";
+    let result = candidates.length ? "Aucune voix enregistrée" : "Aucune candidature";
+    if (leaders.length === 1) result = nameOf(leaders[0]);
+    if (leaders.length > 1) result = "Égalité entre " + leaders.map(nameOf).join(" et ");
+    row.append(position, node("td", leaders.length === 1 ? "board-member" : "", result), node("td", "", String(mostVotes)));
+    return row;
+  });
+  byId("board-results").replaceChildren(...rows);
+  byId("bureau").hidden = false;
+}
+
 function render() {
   byId("refresh").hidden = demo;
   positions.replaceChildren(...Object.entries(roles).map(([role, label]) => renderPosition(role, label)));
   renderVote();
+  renderBoardSummary();
 }
 
 async function request(payload) {
@@ -472,6 +496,7 @@ memberSelect.addEventListener("change", () => {
 
 async function refresh() {
   try {
+    const firstRender = !state;
     state = githubVoting ? await readGitHubResults() : demo ? demoState() : await request();
     if (!submittedAs) {
       try {
@@ -490,6 +515,7 @@ async function refresh() {
     }
     byId("demo-bar").hidden = !demo;
     render();
+    if (firstRender && window.location.hash === "#bureau") byId("bureau").scrollIntoView();
     tell("");
   } catch (error) {
     byId("refresh").hidden = false;
