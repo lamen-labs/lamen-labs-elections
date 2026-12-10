@@ -117,7 +117,8 @@
       "frejus-laleye"
     ],
     "tresorerie": [
-      "frejus-laleye"
+      "frejus-laleye",
+      "vincent-zossou"
     ],
     "science": [
       "bonaventure-dossou",
@@ -158,7 +159,7 @@
       "vincent-zossou": 7
     },
     "tresorerie": {
-      "foutse-yuehgoh": 1
+      "foutse-yuehgoh": 2
     },
     "science": {
       "bonaventure-dossou": 7
@@ -177,6 +178,7 @@
     "48e62564-0749-4ed5-b1e5-5a013c925d4f": "salomon-kabongo",
     "85891042-54ed-4088-8bd5-53d1f2a3c369": "sakayo-toadoum-sari",
     "b2a6041b-5a59-452b-82f5-6dd9461441e8": "vincent-zossou",
-    "23c60f53-4555-4c92-8fb8-f7c745ba72ec": "frejus-laleye"
+    "23c60f53-4555-4c92-8fb8-f7c745ba72ec": "frejus-laleye",
+    "af09d727-e210-4e58-ac9f-0f1f541d53e8": "vincent-zossou"
   }
 }
